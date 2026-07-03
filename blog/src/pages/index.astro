@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+
+function fmt(d: Date) {
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' });
+}
+---
+<BaseLayout title="IRFAN://LOG — Field notes">
+  <section class="hero">
+    <div class="eyebrow">FIELD NOTES</div>
+    <h1>Systems, movement,<br />and everything between.</h1>
+    <p class="lede">
+      A running log of what I'm building, fixing, and training —
+      control systems by trade, calisthenics by discipline, and whatever
+      else is worth writing down.
+    </p>
+    <div class="indicators">
+      <span class="indicator"><span class="dot engineering"></span>Engineering</span>
+      <span class="indicator"><span class="dot calisthenics"></span>Calisthenics</span>
+      <span class="indicator"><span class="dot notes"></span>Notes</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="log-header">
+      <span>Date</span><span>Tag</span><span>Entry</span>
+    </div>
+    {allPosts.map((post) => (
+      <div class={`log-entry ${post.data.tag}`}>
+        <span class="date">{fmt(post.data.date)}</span>
+        <span class="tag-label">{post.data.tag}</span>
+        <a class="title" href={`/blog/${post.slug}/`}>{post.data.title}</a>
+        <p class="summary">{post.data.summary}</p>
+      </div>
+    ))}
+  </section>
+
+  <p style="margin-top:28px;"><a href="/blog/">View all entries →</a></p>
+</BaseLayout>

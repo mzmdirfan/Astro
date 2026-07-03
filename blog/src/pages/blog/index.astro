@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+function fmt(d: Date) {
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' });
+}
+---
+<BaseLayout title="Entries — IRFAN://LOG">
+  <section class="hero" style="padding-top:48px; padding-bottom:16px;">
+    <div class="eyebrow">ALL ENTRIES</div>
+    <h1 style="font-size: 32px;">The full log</h1>
+  </section>
+
+  <div class="log-header">
+    <span>Date</span><span>Tag</span><span>Entry</span>
+  </div>
+  {allPosts.map((post) => (
+    <div class={`log-entry ${post.data.tag}`}>
+      <span class="date">{fmt(post.data.date)}</span>
+      <span class="tag-label">{post.data.tag}</span>
+      <a class="title" href={`/blog/${post.slug}/`}>{post.data.title}</a>
+      <p class="summary">{post.data.summary}</p>
+    </div>
+  ))}
+</BaseLayout>

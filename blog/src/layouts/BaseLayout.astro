@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Notes on control systems, movement, and everything in between.' } = Astro.props;
+const { pathname } = Astro.url;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="statusbar">
+    <div class="statusbar-inner">
+      <a href="/" class="tag" style="text-decoration:none;">
+        <span class="led" aria-hidden="true"></span><strong>IRFAN</strong>://LOG
+      </a>
+      <nav>
+        <a href="/" class={pathname === '/' ? 'active' : ''}>INDEX</a>
+        <a href="/blog/" class={pathname.startsWith('/blog') ? 'active' : ''}>ENTRIES</a>
+        <a href="/about/" class={pathname === '/about/' ? 'active' : ''}>ABOUT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <slot />
+  </main>
+
+  <footer class="sitefoot">
+    <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>© {new Date().getFullYear()} · Built with Astro</span>
+      <span>STATUS: <span style="color:var(--green)">ONLINE</span></span>
+    </div>
+  </footer>
+</body>
+</html>
